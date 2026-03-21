@@ -1,35 +1,36 @@
 package com.heloisa.eduada.models;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
-@Table(name = "tb_produto")
-public class ProdutoModel {
+@Table(name = "tb_tarefa")
+public class TarefaModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "nome_produto")
-    private String name;
+    @Column(name = "descricao_tarefa")
+    private String descricao;
 
-    @Column(name = "preco_produto")
-    private double preco;
+    @Column(name = "data_vencimento_tarefa")
+    private LocalDate dataVencimento;
 
-    @Column(name = "quantidade_produto")
-    private Integer quantidade;
+    @Column(name = "concluida_tarefa")
+    private Boolean concluida;
 
-    public ProdutoModel() { }
+    public TarefaModel() { }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public String getDescricao() { return descricao; }
+    public void setDescricao(String descricao) { this.descricao = descricao; }
 
-    public double getPreco() { return preco; }
-    public void setPreco(double preco) { this.preco = preco; }
+    public LocalDate getDataVencimento() { return dataVencimento; }
+    public void setDataVencimento(LocalDate dataVencimento) { this.dataVencimento = dataVencimento; }
 
-    public Integer getQuantidade() { return quantidade; }
-    public void setQuantidade(Integer quantidade) { this.quantidade = quantidade; }
+    public Boolean getConcluida() { return concluida; }
+    public void setConcluida(Boolean concluida) { this.concluida = concluida; }
 }
